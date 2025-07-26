@@ -1,12 +1,9 @@
-import pandas as pd
 from flask import Flask, request, jsonify, render_template
 
 import tdee
 
 app = Flask(__name__)
 app.json.sort_keys = False
-
-MASS_BMR_AND_TDEE_TABLE: pd.DataFrame = tdee.read_mass_bmr_and_tdee_table()
 
 
 @app.route('/', methods=['GET', 'POST'])
